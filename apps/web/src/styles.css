@@ -662,3 +662,43 @@ button.card.stat:hover { border-color: var(--teal); }
 .sx-type { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 16px; align-content: start; }
 .sx-type > b { grid-column: 1 / -1; }
 .splash { min-height: calc(100% + 36px); }
+
+/* Sprint 7.19 (owner, 12 Dec 2026): eStock-like clarity. Every band is a separate, clearly ruled strip (title bar, menu, ribbon,
+   screen tabs, work area, tool bar, ticker, status), screens get a framed title, tables get grid lines, buttons get real borders.
+   Ribbon, Orbit identity and all features stay. */
+:root { --rule: #8FA9B5; --rule-soft: #C3D3DB; --band-a: #E4EEF2; --band-b: #F3F8FA; }
+:root[data-theme="dark"] { --rule: #4A6B86; --rule-soft: #2F4966; --band-a: #0F1C30; --band-b: #14233B; }
+.mainbar { border-bottom: 2px solid var(--rule); }
+.ribbon { border-bottom: 2px solid var(--rule); box-shadow: inset 0 -1px 0 var(--rule-soft); }
+.ribbon .group { padding: 0 6px; border-inline-end: 1px solid var(--rule); }
+.ribbon .group:last-child { border-inline-end: 0; }
+.ribbon .glabel { border-top: 1px solid var(--rule-soft); margin-top: 3px; padding-top: 2px; font-weight: 700; }
+.rb { border: 1px solid transparent; }
+.rb:hover { border-color: var(--rule); background: var(--panel); }
+.ftabs { border-bottom: 2px solid var(--rule); background: var(--band-a); }
+.bodyrow { border-top: 0; background: var(--bg); }
+.tools { border-inline-start: 2px solid var(--rule); background: var(--band-a); }
+.tool { border: 1px solid transparent; }
+.tool:hover, .tool.on { border-color: var(--rule); }
+.ticker { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+.status { border-top: 2px solid var(--deep); gap: 0; padding: 0; }
+.status > span { padding: 6px 14px; border-inline-start: 1px solid rgba(255,255,255,.35); }
+.status > span:first-child { border-inline-start: 0; }
+.phead { border-bottom: 2px solid var(--rule); background: var(--band-a); }
+.frame.focus .phead { background: var(--teal-soft); }
+.fbody > div > h2:first-child, .fbody > h2:first-child, .frame .ptitle { text-align: center; margin: 4px auto 14px; padding: 8px 28px; width: fit-content; max-width: 100%; border: 2px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--teal-ink); font-size: 20px; font-weight: 800; }
+.card { border: 1px solid var(--rule); border-radius: 8px; }
+table { border: 1px solid var(--rule); }
+th, td { border: 1px solid var(--rule-soft); }
+th { border-color: var(--rule); }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+tbody tr:hover td { background: var(--teal-soft); }
+input.txt, input.date, input.num, input.search, select, textarea { border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); }
+input.txt:focus, input.date:focus, input.num:focus, input.search:focus, select:focus, textarea:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
+.btn { border: 1px solid var(--teal-ink); border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.btn.ghost { border: 1px solid var(--rule); background: var(--panel); box-shadow: 0 1px 0 rgba(0,0,0,.1); }
+.btn.primary { border-color: #A8340A; }
+.actions { border-top: 1px solid var(--rule-soft); padding-top: 10px; margin-top: 12px; }
+.mainbar .tab { padding: 10px 11px; font-size: 14px; }
+.mainbar .tab { padding: 10px 9px; font-size: 13.5px; }
+@media (max-width: 1560px) { .mlogo { display: none; } }
