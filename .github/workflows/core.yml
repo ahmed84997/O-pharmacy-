@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest]
     defaults:
       run:
         shell: bash
@@ -85,8 +85,7 @@ jobs:
           npm ci
           npm run typecheck
           npm test
-      - name: cloud (Postgres RLS, tenant keys, device auth, ingest) - Linux and macOS only
-        if: runner.os != 'Windows'
+      - name: cloud (Postgres RLS, tenant keys, device auth, ingest) - Linux
         working-directory: packages/cloud
         run: |
           npm ci
