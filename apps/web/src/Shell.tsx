@@ -29,6 +29,7 @@ const SPLIT_CHOICES: { id: string; label: string; perms: string[] }[] = [{ id: '
 
 export default function Shell({ me, reloadMe, logout }: { me: Me; reloadMe: () => Promise<void>; logout: () => void }) {
   const tabs = me.ribbon; const [tab, setTab] = useState(tabs.find(t => t.id === 'home')?.id ?? tabs[0]?.id ?? 'home');
+  const [loginAt] = useState(() => { const d = new Date(); const p2 = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}/${p2(d.getMonth() + 1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`; });
   const [collapsed, setCollapsed] = useState(false); const [popup, setPopup] = useState(false); const [tips, setTips] = useState<Tips>(null); const [drawer, setDrawer] = useState(false);
   const [online, setOnline] = useState(true); const [readOnly, setReadOnly] = useState(false); const [askQ, setAskQ] = useState<{ label: string; secret?: boolean; done: (v: string | null) => void } | null>(null); const [askV, setAskV] = useState(''); const [msg, setMsg] = useState(''); const timer = useRef<number>();
   const [glance, setGlance] = useState<Glance | null>(null); const [narrow, setNarrowS] = useState(sideNarrow.get()); const setNarrow = (v: boolean) => { sideNarrow.set(v); setNarrowS(v); };
@@ -112,7 +113,9 @@ export default function Shell({ me, reloadMe, logout }: { me: Me; reloadMe: () =
           <Ticker glance={glance} go={go} />
           <footer className="status">
             <span><span className={`dot${online ? '' : ' off'}`} />{online ? 'متصل بالـ Hub' : 'مش متصل بالـ Hub'}</span>
-            <span>{me.person.displayName} - {me.person.roles.map(r => ROLE_AR[r] ?? r).join(' و ')}</span>
+            <span>المستخدم الحالي: {me.person.displayName} - {me.person.roles.map(r => ROLE_AR[r] ?? r).join(' و ')}</span>
+            {me.pharmacyName && <span>{me.pharmacyName}</span>}
+            <span>تسجيل الدخول: {loginAt}</span>
             <span className="muted">الإصدار {me.version}</span>
           </footer>
         </div>
