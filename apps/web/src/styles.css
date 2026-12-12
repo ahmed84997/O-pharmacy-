@@ -699,3 +699,6 @@ input.txt:focus, input.date:focus, input.num:focus, input.search:focus, select:f
 .btn.ghost { border: 1px solid var(--rule); background: var(--panel); box-shadow: 0 1px 0 rgba(0,0,0,.1); }
 .btn.primary { border-color: #A8340A; }
 .actions { border-top: 1px solid var(--rule-soft); padding-top: 10px; margin-top: 12px; }
+.mainbar .tab { padding: 10px 11px; font-size: 14px; }
+.mainbar .tab { padding: 10px 9px; font-size: 13.5px; }
+@media (max-width: 1560px) { .mlogo { display: none; } }

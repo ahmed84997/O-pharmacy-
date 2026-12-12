@@ -97,7 +97,7 @@ export default function Shell({ me, reloadMe, logout }: { me: Me; reloadMe: () =
               <div className={`ribbon${collapsed ? ' popup' : ''}`} role="tabpanel">
                 {cur.groups.map(g => (
                   <div className="group" key={g.label}>
-                    <div className="items">{g.items.map(c => <button key={c.id} className={`rb${c.primary ? ' primary' : ''}${c.sprint ? ' off' : ''}`} onClick={() => run(c)} title={c.sprint ? `قريبًا في Sprint ${c.sprint}` : c.label}><Icon n={c.icon} />{c.label}{tips === 'items' && tip(c.key)}</button>)}</div>
+                    <div className="items">{g.items.map(c => <button key={c.id} className={`rb${c.primary ? ' primary' : ''}${c.sprint ? ' off' : ''}`} onClick={() => run(c)} title={c.sprint === '8' ? 'قريبًا' : c.sprint ? `قريبًا في Sprint ${c.sprint}` : c.label}><Icon n={c.icon} />{c.label}{tips === 'items' && tip(c.key)}</button>)}</div>
                     <div className="glabel">{g.label}</div>
                   </div>
                 ))}

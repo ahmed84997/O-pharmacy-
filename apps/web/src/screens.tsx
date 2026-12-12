@@ -43,7 +43,7 @@ export function Home() {
 }
 
 export function Soon({ cmd }: { cmd?: RibbonCmd }) {
-  return (<div className="soonbox"><h2><Icon n={cmd?.icon ?? 'clip'} />{cmd?.label ?? 'قريبًا'}</h2><div className="card"><p>الشاشة دي جاية في <b>Sprint {cmd?.sprint ?? '-'}</b>. المنطق بتاعها جاهز ومتجرب، والسبرنت ده بيربطه بالشاشة.</p></div></div>);
+  return (<div className="soonbox"><h2><Icon n={cmd?.icon ?? 'clip'} />{cmd?.label ?? 'قريبًا'}</h2><div className="card">{cmd?.sprint === '8' ? <p>الشاشة دي موجودة في eStock ولسه متعملتش عندنا. هتتضاف بعد موافقة المالك، بالترتيب اللي يحدده.</p> : <p>الشاشة دي جاية في <b>Sprint {cmd?.sprint ?? '-'}</b>. المنطق بتاعها جاهز ومتجرب، والسبرنت ده بيربطه بالشاشة.</p>}</div></div>);
 }
 
 export function Settings() {
